@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quantedge"
+version = "0.2.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["pydantic>=2.10,<3", "duckdb>=1.4,<3", "tzdata", "websockets>=15,<18", "numpy>=1.26,<3"]
+
+[project.optional-dependencies]
+dev = ["scipy>=1.12,<2", "pytest>=8,<10", "pybind11>=2.13,<4", "cmake>=3.24,<5"]
+
+[tool.setuptools]
+packages = ["python_core", "adapters", "research"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
